@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom base styles */
+@layer base {
+  body {
+    @apply bg-dark text-white min-h-screen;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    background-attachment: fixed;
+  }
+}
+
+/* Custom component styles */
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary to-purple-600 hover:from-purple-600 hover:to-primary text-white shadow-lg shadow-primary/25;
+  }
+
+  .btn-secondary {
+    @apply bg-gradient-to-r from-secondary to-orange-500 hover:from-orange-500 hover:to-secondary text-white shadow-lg shadow-secondary/25;
+  }
+
+  .btn-success {
+    @apply bg-gradient-to-r from-success to-emerald-600 hover:from-emerald-600 hover:to-success text-white shadow-lg shadow-success/25;
+  }
+
+  .btn-danger {
+    @apply bg-gradient-to-r from-danger to-red-600 hover:from-red-600 hover:to-danger text-white shadow-lg shadow-danger/25;
+  }
+
+  .btn-disabled {
+    @apply bg-gray-600 text-gray-400 cursor-not-allowed transform-none;
+  }
+
+  .card {
+    @apply bg-dark-card/80 backdrop-blur-lg rounded-2xl p-6 shadow-2xl border border-purple-500/20;
+  }
+
+  .input {
+    @apply w-full px-4 py-3 bg-dark-lighter/50 border border-purple-500/30 rounded-xl 
+           text-white placeholder-gray-400 focus:outline-none focus:border-primary 
+           focus:ring-2 focus:ring-primary/30 transition-all;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-purple-300 mb-2;
+  }
+
+  .option-btn {
+    @apply w-full p-4 text-left bg-dark-lighter/60 hover:bg-purple-900/40 rounded-xl 
+           border-2 border-purple-500/30 transition-all duration-300 hover:border-purple-400 hover:scale-[1.02];
+  }
+
+  .option-btn.selected {
+    @apply border-primary bg-primary/20 shadow-lg shadow-primary/20;
+  }
+
+  .option-btn.correct {
+    @apply border-success bg-success/20 shadow-lg shadow-success/30;
+  }
+
+  .option-btn.incorrect {
+    @apply border-danger bg-danger/20 shadow-lg shadow-danger/30;
+  }
+
+  .option-btn.locked {
+    @apply opacity-60 cursor-not-allowed hover:scale-100;
+  }
+}
+
+/* Animations */
+@keyframes countdown {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 283;
+  }
+}
+
+.timer-ring {
+  animation: countdown linear forwards;
+}
+
+/* Avatar styles */
+.avatar {
+  @apply w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold shadow-lg;
+}
+
+.avatar-sm {
+  @apply w-8 h-8 text-sm;
+}
+
+.avatar-lg {
+  @apply w-16 h-16 text-2xl;
+}
+
+/* Leaderboard styles */
+.leaderboard-row {
+  @apply flex items-center justify-between p-4 bg-dark-lighter/60 backdrop-blur rounded-xl mb-3 border border-purple-500/20;
+}
+
+.leaderboard-row.winner {
+  @apply bg-gradient-to-r from-yellow-600/80 to-amber-500/80 border-yellow-400/50;
+}
+
+.rank-badge {
+  @apply w-10 h-10 rounded-full flex items-center justify-center font-bold shadow-lg;
+}
+
+.rank-1 {
+  @apply bg-gradient-to-br from-yellow-400 to-amber-500 text-gray-900;
+}
+
+.rank-2 {
+  @apply bg-gradient-to-br from-gray-300 to-gray-400 text-gray-900;
+}
+
+.rank-3 {
+  @apply bg-gradient-to-br from-amber-600 to-amber-700 text-white;
+}
+
+/* Glassmorphism effect */
+.glass {
+  @apply bg-white/5 backdrop-blur-lg border border-white/10;
+}
